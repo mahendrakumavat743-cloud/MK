@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trade Arena - Global Trading Competitions</title>
+  <meta name="description" content="Conduct and manage global trading competitions in crypto, forex, and futures.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+  <nav class="navbar">
+    <div class="logo">Trade Arena</div>
+    <div class="links">
+      <a href="#" id="nav-home" class="active">Home</a>
+      <a href="#" id="nav-competitions">Competitions</a>
+      <a href="#" id="nav-rules">Rules & Regulations</a>
+      <a href="#" id="nav-admin">Admin Dashboard</a>
+    </div>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <section id="page-home" class="page active">
+    <div class="hero">
+      <div class="hero-content">
+        <h1>Trade Arena <br><span class="highlight">Global Trading Competitions</span></h1>
+        <p>Compete with top traders worldwide in Crypto, Forex, and Futures markets. Prove your skills and win huge prizes.</p>
+      </div>
+      <div class="registration-form glass-card">
+         <h2>Join the Arena</h2>
+         <form id="form-register">
+            <div class="input-group">
+                <label for="reg-name">Full Name</label>
+                <input type="text" id="reg-name" required placeholder="John Doe">
+            </div>
+            <div class="input-group">
+                <label for="reg-email">Email Address</label>
+                <input type="email" id="reg-email" required placeholder="john@example.com">
+            </div>
+            <div class="input-group">
+                <label for="reg-country">Country</label>
+                <input type="text" id="reg-country" required placeholder="United States">
+            </div>
+            <div class="input-group">
+                <label for="reg-age">Age</label>
+                <input type="number" id="reg-age" required placeholder="18">
+            </div>
+            <div id="reg-error" class="error-msg"></div>
+            <button type="submit" class="btn-primary">Register Now</button>
+         </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPETITIONS PAGE -->
+  <section id="page-competitions" class="page">
+    <div class="container">
+       <h1 class="page-title">Active Competitions</h1>
+       <div id="comp-message" class="success-msg" style="display:none;"></div>
+       <div class="competitions-grid">
+          <!-- Comp 1: Free -->
+          <div class="comp-card glass-card">
+              <span class="badge badge-free">Free Entry</span>
+              <h2>Novice Championship</h2>
+              <div class="comp-details">
+                <p><strong>Max Participants:</strong> 50</p>
+                <p><strong>Total Rounds:</strong> 3</p>
+              </div>
+              <ul class="rounds-list">
+                 <li><strong>Round 1:</strong> Top 25 qualify</li>
+                 <li><strong>Round 2:</strong> Top 12 qualify</li>
+                 <li><strong>Final Round:</strong> Top 3 winners (Live on YouTube)</li>
+              </ul>
+              <div class="prizes">
+                 <h3>Prizes</h3>
+                 <p>🥇 1st: $25–$50 + Certificate</p>
+                 <p>🥈 2nd: Funded Account + Cert</p>
+                 <p>🥉 3rd: Digital Certificate</p>
+              </div>
+              <button class="btn-primary" onclick="openEnrollmentModal('free')">Enroll Now</button>
+          </div>
+
+          <!-- Comp 2: Paid -->
+          <div class="comp-card glass-card">
+              <span class="badge badge-paid">Paid Entry ($5)</span>
+              <h2>Pro Traders League</h2>
+              <div class="comp-details">
+                  <p><strong>Max Participants:</strong> 100</p>
+                  <p><strong>Total Rounds:</strong> 3</p>
+              </div>
+              <ul class="rounds-list">
+                 <li><strong>Round 1:</strong> Top 50 qualify</li>
+                 <li><strong>Round 2:</strong> Top 20 qualify</li>
+                 <li><strong>Final Round:</strong> Top 3 winners</li>
+              </ul>
+              <div class="prizes">
+                 <h3>Prizes</h3>
+                 <p>🥇 1st: $100</p>
+                 <p>🥈 2nd: $50</p>
+                 <p>🥉 3rd: Funded Account</p>
+              </div>
+              <button class="btn-primary" onclick="openEnrollmentModal('paid')">Enroll for $5</button>
+          </div>
+       </div>
+    </div>
+  </section>
+
+  <!-- ENROLLMENT MODAL -->
+  <div id="enroll-modal" class="modal">
+    <div class="modal-content glass-card">
+      <span class="close-btn" onclick="closeEnrollmentModal()">&times;</span>
+      <h2>Competition Enrollment</h2>
+      <form id="form-enroll">
+          <input type="hidden" id="enroll-type">
+          
+          <div class="input-group">
+              <label for="enroll-email">Confirm Email</label>
+              <input type="email" id="enroll-email" required placeholder="Registered email">
+          </div>
+          
+          <div id="payment-section" style="display:none;">
+             <p class="payment-instructions">
+               Please send <strong>$5</strong> using one of the methods below:<br>
+               <strong>Crypto (USDT Only):</strong> <span class="highlight">0x123abc456def...</span> (USDT ERC-20)<br>
+               <strong>PayPal:</strong> <span class="highlight">payment@tradearena.com</span><br><br>
+               <em>All competition timing and further details will be shared via registered email.</em>
+             </p>
+          </div>
+
+          <div class="checkbox-group">
+              <input type="checkbox" id="enroll-terms" required>
+              <label for="enroll-terms">I accept the Terms & Conditions and confirm I am 18+ years of age.</label>
+          </div>
+
+          <div id="enroll-error" class="error-msg"></div>
+          <button type="submit" class="btn-primary">Confirm Enrollment</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- RULES PAGE -->
+  <section id="page-rules" class="page">
+    <div class="container rules-container glass-card">
+      <h1 class="page-title">Trading Competition – Rules & Regulations</h1>
+      
+      <div class="rules-content" style="text-align: left; padding: 20px;">
+        <h3>1. General Overview</h3>
+        <p>The Trading Competition is organized by Trade Arena. This is a simulated trading competition where no real money is used by participants. Participants will trade using virtual/demo funds provided by the platform. The competition is designed to test trading skills in crypto, forex, and futures markets.</p>
+
+        <h3>2. Eligibility</h3>
+        <p>The competition is open to individuals aged 18 years and above. Participants must register with valid details. Only one account per participant is allowed.</p>
+
+        <h3>3. Registration</h3>
+        <p>Participants must complete registration before the deadline. Login credentials must not be shared with others. Any false information may lead to disqualification.</p>
+
+        <h3>4. Trading Rules</h3>
+        <p>Each participant will receive a fixed amount of virtual capital (e.g., $10,000). Trading must be done only on the official competition platform. Allowed markets: Cryptocurrency, Forex, Futures. Leverage rules (if applicable) will be predefined. Participants can place market, limit, and stop-loss orders.</p>
+
+        <h3>5. Competition Duration</h3>
+        <p>The competition will run for 14 to 15 days. All trades must be executed within this time period.</p>
+
+        <h3>6. Ranking Criteria</h3>
+        <p>Rankings will be based on highest portfolio value and percentage returns. In case of a tie: lower risk (drawdown) and consistency will be considered.</p>
+
+        <h3>7. Fair Play & Conduct</h3>
+        <p>Strictly prohibited: Multiple accounts, Bots or automation (if not allowed), Exploiting platform glitches, Collusion. Violation will result in disqualification and ban.</p>
+
+        <h3>8. Prizes</h3>
+        <p>Winners will receive real rewards (cash, funded accounts, certificates). Prizes are non-transferable.</p>
+
+        <h3>9. Risk Disclaimer</h3>
+        <p>Trading involves risk in real markets. This competition is for educational purposes only. Trade Arena is not responsible for financial decisions outside the competition.</p>
+
+        <h3>10. Technical Issues</h3>
+        <p>Organizer is not responsible for internet/device issues or downtime.</p>
+
+        <h3>11. Organizer Rights</h3>
+        <p>Trade Arena can modify rules, disqualify users, or reschedule competitions.</p>
+
+        <h3>12. Acceptance of Rules</h3>
+        <p>By participating, users agree to all rules.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMIN PAGE -->
+  <section id="page-admin" class="page">
+    <div class="container">
+      <h1 class="page-title">Admin Dashboard</h1>
+      
+      <!-- Admin Login form -->
+      <div id="admin-login-section" class="glass-card" style="max-width: 400px; margin: 0 auto 2rem;">
+         <h2>Admin Login</h2>
+         <form id="form-admin-login">
+           <div class="input-group">
+               <label for="admin-user">Username</label>
+               <input type="text" id="admin-user" required>
+           </div>
+           <div class="input-group">
+               <label for="admin-pass">Password</label>
+               <input type="password" id="admin-pass" required>
+           </div>
+           <div id="admin-error" class="error-msg"></div>
+           <button type="submit" class="btn-primary">Login</button>
+         </form>
+      </div>
+
+      <div id="admin-dashboard-section" class="admin-grid" style="display:none;">
+         <div class="admin-card glass-card">
+            <h2>Registered Users</h2>
+            <button class="btn-secondary" onclick="fetchAdminUsers()">Load Users</button>
+            <div class="table-container">
+                <table id="users-table">
+                  <thead><tr><th>Name</th><th>Email</th><th>Country</th><th>Age</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+            </div>
+         </div>
+         <div class="admin-card glass-card">
+            <h2>Competition Entries</h2>
+            <button class="btn-secondary" onclick="fetchAdminEntries()">Load Entries</button>
+            <div class="table-container">
+                <table id="entries-table">
+                  <thead><tr><th>Name</th><th>Email</th><th>Competition</th><th>Payment</th></tr></thead>
+                  <tbody></tbody>
+                </table>
+            </div>
+         </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

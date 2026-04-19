@@ -1,0 +1,13 @@
+{
+  "name": "trade-arena-vercel-deploy",
+  "version": "1.0.0",
+  "description": "Vercel-ready Trade Arena website with frontend and backend.",
+  "main": "api/users/register.js",
+  "scripts": {
+    "start": "node"
+  },
+  "dependencies": {
+    "mongoose": "^8.3.2",
+    "nodemailer": "^6.9.13"
+  }
+}
